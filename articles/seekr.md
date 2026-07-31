@@ -41,10 +41,10 @@ relevant: tracked files and untracked files that are not ignored by Git.
 
 files <- list_files()
 files
-#> [1] "/tmp/Rtmp4fmytJ/seekr-example/extdata/config.yaml" "/tmp/Rtmp4fmytJ/seekr-example/extdata/data.json"  
-#> [3] "/tmp/Rtmp4fmytJ/seekr-example/extdata/iris.csv"    "/tmp/Rtmp4fmytJ/seekr-example/extdata/mtcars.csv" 
-#> [5] "/tmp/Rtmp4fmytJ/seekr-example/extdata/script1.R"   "/tmp/Rtmp4fmytJ/seekr-example/extdata/script2.R"  
-#> [7] "/tmp/Rtmp4fmytJ/seekr-example/extdata/server1.log" "/tmp/Rtmp4fmytJ/seekr-example/extdata/server2.log"
+#> [1] "/tmp/RtmppGZ8VL/seekr-example/extdata/config.yaml" "/tmp/RtmppGZ8VL/seekr-example/extdata/data.json"  
+#> [3] "/tmp/RtmppGZ8VL/seekr-example/extdata/iris.csv"    "/tmp/RtmppGZ8VL/seekr-example/extdata/mtcars.csv" 
+#> [5] "/tmp/RtmppGZ8VL/seekr-example/extdata/script1.R"   "/tmp/RtmppGZ8VL/seekr-example/extdata/script2.R"  
+#> [7] "/tmp/RtmppGZ8VL/seekr-example/extdata/server1.log" "/tmp/RtmppGZ8VL/seekr-example/extdata/server2.log"
 ```
 
 [`list_files()`](https://smartiing.github.io/seekr/reference/list_files.md)
@@ -88,19 +88,19 @@ For example, we can keep only R files.
 ``` r
 
 filter_files(files, extension = "R")
-#> [1] "/tmp/Rtmp4fmytJ/seekr-example/extdata/script1.R" "/tmp/Rtmp4fmytJ/seekr-example/extdata/script2.R"
+#> [1] "/tmp/RtmppGZ8VL/seekr-example/extdata/script1.R" "/tmp/RtmppGZ8VL/seekr-example/extdata/script2.R"
 #> attr(,"exclusions")
 #> # A tibble: 8 × 7
 #>   path                                              excluded exclude_by_extension is_git_dir is_dependency_dir is_minified_file is_not_text_mime
 #>   <chr>                                             <lgl>    <lgl>                <lgl>      <lgl>             <lgl>            <lgl>           
-#> 1 /tmp/Rtmp4fmytJ/seekr-example/extdata/config.yaml TRUE     TRUE                 NA         NA                NA               NA              
-#> 2 /tmp/Rtmp4fmytJ/seekr-example/extdata/data.json   TRUE     TRUE                 NA         NA                NA               NA              
-#> 3 /tmp/Rtmp4fmytJ/seekr-example/extdata/iris.csv    TRUE     TRUE                 NA         NA                NA               NA              
-#> 4 /tmp/Rtmp4fmytJ/seekr-example/extdata/mtcars.csv  TRUE     TRUE                 NA         NA                NA               NA              
-#> 5 /tmp/Rtmp4fmytJ/seekr-example/extdata/script1.R   FALSE    FALSE                FALSE      FALSE             FALSE            FALSE           
-#> 6 /tmp/Rtmp4fmytJ/seekr-example/extdata/script2.R   FALSE    FALSE                FALSE      FALSE             FALSE            FALSE           
-#> 7 /tmp/Rtmp4fmytJ/seekr-example/extdata/server1.log TRUE     TRUE                 NA         NA                NA               NA              
-#> 8 /tmp/Rtmp4fmytJ/seekr-example/extdata/server2.log TRUE     TRUE                 NA         NA                NA               NA
+#> 1 /tmp/RtmppGZ8VL/seekr-example/extdata/config.yaml TRUE     TRUE                 NA         NA                NA               NA              
+#> 2 /tmp/RtmppGZ8VL/seekr-example/extdata/data.json   TRUE     TRUE                 NA         NA                NA               NA              
+#> 3 /tmp/RtmppGZ8VL/seekr-example/extdata/iris.csv    TRUE     TRUE                 NA         NA                NA               NA              
+#> 4 /tmp/RtmppGZ8VL/seekr-example/extdata/mtcars.csv  TRUE     TRUE                 NA         NA                NA               NA              
+#> 5 /tmp/RtmppGZ8VL/seekr-example/extdata/script1.R   FALSE    FALSE                FALSE      FALSE             FALSE            FALSE           
+#> 6 /tmp/RtmppGZ8VL/seekr-example/extdata/script2.R   FALSE    FALSE                FALSE      FALSE             FALSE            FALSE           
+#> 7 /tmp/RtmppGZ8VL/seekr-example/extdata/server1.log TRUE     TRUE                 NA         NA                NA               NA              
+#> 8 /tmp/RtmppGZ8VL/seekr-example/extdata/server2.log TRUE     TRUE                 NA         NA                NA               NA
 ```
 
 Here we combine the different types of filters to exclude the files we
@@ -119,20 +119,20 @@ filtered <- filter_files(
 )
 
 filtered
-#> [1] "/tmp/Rtmp4fmytJ/seekr-example/extdata/script1.R" "/tmp/Rtmp4fmytJ/seekr-example/extdata/script2.R"
+#> [1] "/tmp/RtmppGZ8VL/seekr-example/extdata/script1.R" "/tmp/RtmppGZ8VL/seekr-example/extdata/script2.R"
 #> attr(,"exclusions")
 #> # A tibble: 9 × 9
 #>   path        excluded exclude_by_extension exclude_by_path_patt…¹ exclude_by_file_size is_git_dir is_dependency_dir is_minified_file is_not_text_mime
 #>   <chr>       <lgl>    <lgl>                <lgl>                  <lgl>                <lgl>      <lgl>             <lgl>            <lgl>           
-#> 1 /tmp/Rtmp4… TRUE     FALSE                TRUE                   NA                   NA         NA                NA               NA              
-#> 2 /tmp/Rtmp4… TRUE     TRUE                 NA                     NA                   NA         NA                NA               NA              
-#> 3 /tmp/Rtmp4… TRUE     TRUE                 NA                     NA                   NA         NA                NA               NA              
-#> 4 /tmp/Rtmp4… TRUE     TRUE                 NA                     NA                   NA         NA                NA               NA              
-#> 5 /tmp/Rtmp4… FALSE    FALSE                FALSE                  FALSE                FALSE      FALSE             FALSE            FALSE           
-#> 6 /tmp/Rtmp4… FALSE    FALSE                FALSE                  FALSE                FALSE      FALSE             FALSE            FALSE           
-#> 7 /tmp/Rtmp4… TRUE     FALSE                FALSE                  TRUE                 NA         NA                NA               NA              
-#> 8 /tmp/Rtmp4… TRUE     FALSE                FALSE                  TRUE                 NA         NA                NA               NA              
-#> 9 /tmp/Rtmp4… TRUE     FALSE                FALSE                  FALSE                FALSE      FALSE             FALSE            TRUE            
+#> 1 /tmp/Rtmpp… TRUE     FALSE                TRUE                   NA                   NA         NA                NA               NA              
+#> 2 /tmp/Rtmpp… TRUE     TRUE                 NA                     NA                   NA         NA                NA               NA              
+#> 3 /tmp/Rtmpp… TRUE     TRUE                 NA                     NA                   NA         NA                NA               NA              
+#> 4 /tmp/Rtmpp… TRUE     TRUE                 NA                     NA                   NA         NA                NA               NA              
+#> 5 /tmp/Rtmpp… FALSE    FALSE                FALSE                  FALSE                FALSE      FALSE             FALSE            FALSE           
+#> 6 /tmp/Rtmpp… FALSE    FALSE                FALSE                  FALSE                FALSE      FALSE             FALSE            FALSE           
+#> 7 /tmp/Rtmpp… TRUE     FALSE                FALSE                  TRUE                 NA         NA                NA               NA              
+#> 8 /tmp/Rtmpp… TRUE     FALSE                FALSE                  TRUE                 NA         NA                NA               NA              
+#> 9 /tmp/Rtmpp… TRUE     FALSE                FALSE                  FALSE                FALSE      FALSE             FALSE            TRUE            
 #> # ℹ abbreviated name: ¹​exclude_by_path_pattern
 ```
 
@@ -158,15 +158,15 @@ exclusions(filtered)
 #> # A tibble: 9 × 9
 #>   path        excluded exclude_by_extension exclude_by_path_patt…¹ exclude_by_file_size is_git_dir is_dependency_dir is_minified_file is_not_text_mime
 #>   <chr>       <lgl>    <lgl>                <lgl>                  <lgl>                <lgl>      <lgl>             <lgl>            <lgl>           
-#> 1 /tmp/Rtmp4… TRUE     FALSE                TRUE                   NA                   NA         NA                NA               NA              
-#> 2 /tmp/Rtmp4… TRUE     TRUE                 NA                     NA                   NA         NA                NA               NA              
-#> 3 /tmp/Rtmp4… TRUE     TRUE                 NA                     NA                   NA         NA                NA               NA              
-#> 4 /tmp/Rtmp4… TRUE     TRUE                 NA                     NA                   NA         NA                NA               NA              
-#> 5 /tmp/Rtmp4… FALSE    FALSE                FALSE                  FALSE                FALSE      FALSE             FALSE            FALSE           
-#> 6 /tmp/Rtmp4… FALSE    FALSE                FALSE                  FALSE                FALSE      FALSE             FALSE            FALSE           
-#> 7 /tmp/Rtmp4… TRUE     FALSE                FALSE                  TRUE                 NA         NA                NA               NA              
-#> 8 /tmp/Rtmp4… TRUE     FALSE                FALSE                  TRUE                 NA         NA                NA               NA              
-#> 9 /tmp/Rtmp4… TRUE     FALSE                FALSE                  FALSE                FALSE      FALSE             FALSE            TRUE            
+#> 1 /tmp/Rtmpp… TRUE     FALSE                TRUE                   NA                   NA         NA                NA               NA              
+#> 2 /tmp/Rtmpp… TRUE     TRUE                 NA                     NA                   NA         NA                NA               NA              
+#> 3 /tmp/Rtmpp… TRUE     TRUE                 NA                     NA                   NA         NA                NA               NA              
+#> 4 /tmp/Rtmpp… TRUE     TRUE                 NA                     NA                   NA         NA                NA               NA              
+#> 5 /tmp/Rtmpp… FALSE    FALSE                FALSE                  FALSE                FALSE      FALSE             FALSE            FALSE           
+#> 6 /tmp/Rtmpp… FALSE    FALSE                FALSE                  FALSE                FALSE      FALSE             FALSE            FALSE           
+#> 7 /tmp/Rtmpp… TRUE     FALSE                FALSE                  TRUE                 NA         NA                NA               NA              
+#> 8 /tmp/Rtmpp… TRUE     FALSE                FALSE                  TRUE                 NA         NA                NA               NA              
+#> 9 /tmp/Rtmpp… TRUE     FALSE                FALSE                  FALSE                FALSE      FALSE             FALSE            TRUE            
 #> # ℹ abbreviated name: ¹​exclude_by_path_pattern
 ```
 
@@ -209,20 +209,20 @@ filtered_custom <- filter_files(
 )
 
 filtered_custom
-#> [1] "/tmp/Rtmp4fmytJ/seekr-example/extdata/script1.R"
+#> [1] "/tmp/RtmppGZ8VL/seekr-example/extdata/script1.R"
 #> attr(,"exclusions")
 #> # A tibble: 9 × 8
 #>   path                                    excluded exclude_by_extension is_git_dir is_dependency_dir is_minified_file is_not_text_mime exclude_script2
 #>   <chr>                                   <lgl>    <lgl>                <lgl>      <lgl>             <lgl>            <lgl>            <lgl>          
-#> 1 /tmp/Rtmp4fmytJ/seekr-example/extdata/… TRUE     TRUE                 NA         NA                NA               NA               NA             
-#> 2 /tmp/Rtmp4fmytJ/seekr-example/extdata/… TRUE     TRUE                 NA         NA                NA               NA               NA             
-#> 3 /tmp/Rtmp4fmytJ/seekr-example/extdata/… TRUE     TRUE                 NA         NA                NA               NA               NA             
-#> 4 /tmp/Rtmp4fmytJ/seekr-example/extdata/… TRUE     TRUE                 NA         NA                NA               NA               NA             
-#> 5 /tmp/Rtmp4fmytJ/seekr-example/extdata/… FALSE    FALSE                FALSE      FALSE             FALSE            FALSE            FALSE          
-#> 6 /tmp/Rtmp4fmytJ/seekr-example/extdata/… TRUE     FALSE                FALSE      FALSE             FALSE            FALSE            TRUE           
-#> 7 /tmp/Rtmp4fmytJ/seekr-example/extdata/… TRUE     TRUE                 NA         NA                NA               NA               NA             
-#> 8 /tmp/Rtmp4fmytJ/seekr-example/extdata/… TRUE     TRUE                 NA         NA                NA               NA               NA             
-#> 9 /tmp/Rtmp4fmytJ/seekr-example/extdata/… TRUE     TRUE                 NA         NA                NA               NA               NA
+#> 1 /tmp/RtmppGZ8VL/seekr-example/extdata/… TRUE     TRUE                 NA         NA                NA               NA               NA             
+#> 2 /tmp/RtmppGZ8VL/seekr-example/extdata/… TRUE     TRUE                 NA         NA                NA               NA               NA             
+#> 3 /tmp/RtmppGZ8VL/seekr-example/extdata/… TRUE     TRUE                 NA         NA                NA               NA               NA             
+#> 4 /tmp/RtmppGZ8VL/seekr-example/extdata/… TRUE     TRUE                 NA         NA                NA               NA               NA             
+#> 5 /tmp/RtmppGZ8VL/seekr-example/extdata/… FALSE    FALSE                FALSE      FALSE             FALSE            FALSE            FALSE          
+#> 6 /tmp/RtmppGZ8VL/seekr-example/extdata/… TRUE     FALSE                FALSE      FALSE             FALSE            FALSE            TRUE           
+#> 7 /tmp/RtmppGZ8VL/seekr-example/extdata/… TRUE     TRUE                 NA         NA                NA               NA               NA             
+#> 8 /tmp/RtmppGZ8VL/seekr-example/extdata/… TRUE     TRUE                 NA         NA                NA               NA               NA             
+#> 9 /tmp/RtmppGZ8VL/seekr-example/extdata/… TRUE     TRUE                 NA         NA                NA               NA               NA
 ```
 
 The order of exclude functions matters. They are evaluated in the order
@@ -265,7 +265,7 @@ underscore followed by `<- function`.
 matches <- match_files(filtered, "([a-z]+)_([a-z]+)(?= <- function)")
 matches
 #> <seekr::match[5]> 2 sources
-#> Common Path: /tmp/Rtmp4fmytJ/seekr-example/extdata
+#> Common Path: /tmp/RtmppGZ8VL/seekr-example/extdata
 #> 
 #> script1.R [2]
 #> [1] ->  1 | add_one <- function(x) {
@@ -309,7 +309,7 @@ we can make the search case-insensitive.
 
 match_files(filtered, regex("FUNCTION", ignore_case = TRUE))
 #> <seekr::match[7]> 2 sources
-#> Common Path: /tmp/Rtmp4fmytJ/seekr-example/extdata
+#> Common Path: /tmp/RtmppGZ8VL/seekr-example/extdata
 #> 
 #> script1.R [3]
 #> [1] ->  1 | add_one <- function(x) {
@@ -340,7 +340,7 @@ which are also re-exported by `seekr`.
 
 match_files(filtered, fixed("function(x)"))
 #> <seekr::match[3]> 2 sources
-#> Common Path: /tmp/Rtmp4fmytJ/seekr-example/extdata
+#> Common Path: /tmp/RtmppGZ8VL/seekr-example/extdata
 #> 
 #> script1.R [1]
 #> [1] -> 1 | add_one <- function(x) {
@@ -350,7 +350,7 @@ match_files(filtered, fixed("function(x)"))
 #> [3] -> 7 | sd_safe <- function(x) {
 match_files(filtered, coll("function(x)"))
 #> <seekr::match[3]> 2 sources
-#> Common Path: /tmp/Rtmp4fmytJ/seekr-example/extdata
+#> Common Path: /tmp/RtmppGZ8VL/seekr-example/extdata
 #> 
 #> script1.R [1]
 #> [1] -> 1 | add_one <- function(x) {
@@ -410,7 +410,7 @@ match_files(
   replacement = "checked"
 )
 #> <seekr::match[2]> 1 source
-#> /tmp/Rtmp4fmytJ/seekr-example/extdata/script2.R [2]
+#> /tmp/RtmppGZ8VL/seekr-example/extdata/script2.R [2]
 #> [1] -- 2 | mean_safe <- function(x) {
 #>     ++ 2 | mean_checked <- function(x) {
 #> [2] -- 7 | sd_safe <- function(x) {
@@ -435,7 +435,7 @@ match_files(
   replacement = "\\2_\\1"
 )
 #> <seekr::match[5]> 2 sources
-#> Common Path: /tmp/Rtmp4fmytJ/seekr-example/extdata
+#> Common Path: /tmp/RtmppGZ8VL/seekr-example/extdata
 #> 
 #> script1.R [2]
 #> [1] --  1 | add_one <- function(x) {
@@ -467,7 +467,7 @@ match_files(
   replacement = toupper
 )
 #> <seekr::match[5]> 2 sources
-#> Common Path: /tmp/Rtmp4fmytJ/seekr-example/extdata
+#> Common Path: /tmp/RtmppGZ8VL/seekr-example/extdata
 #> 
 #> script1.R [2]
 #> [1] --  1 | add_one <- function(x) {
@@ -504,7 +504,7 @@ match_files(
   replacement = repl_fn
 )
 #> <seekr::match[5]> 2 sources
-#> Common Path: /tmp/Rtmp4fmytJ/seekr-example/extdata
+#> Common Path: /tmp/RtmppGZ8VL/seekr-example/extdata
 #> 
 #> script1.R [2]
 #> [1] --  1 | add_one <- function(x) {
@@ -580,7 +580,7 @@ planned replacement, surrounding context, and encoding.
 
 str(x)
 #> <seekr::match[5]> vctrs::rcrd
-#> path        <chr> "/tmp/Rtmp4fmytJ/seekr-example/extdata/script1.R", "/tmp/Rtmp4fmytJ/seekr-example/extdata/script1.R", "/tmp/Rtmp4fmytJ/seekr-example…
+#> path        <chr> "/tmp/RtmppGZ8VL/seekr-example/extdata/script1.R", "/tmp/RtmppGZ8VL/seekr-example/extdata/script1.R", "/tmp/RtmppGZ8VL/seekr-example…
 #> start_line  <int> 1, 9, 2, 7, 12
 #> end_line    <int> 1, 9, 2, 7, 12
 #> start       <int> 1, 107, 32, 119, 202
@@ -624,7 +624,7 @@ overview of the matches and planned replacements.
 
 summary(x)
 #> ── <seekr::match[5]> ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-#> Common Path: /tmp/Rtmp4fmytJ/seekr-example/extdata
+#> Common Path: /tmp/RtmppGZ8VL/seekr-example/extdata
 #> 
 #> Top sources [2]
 #>  • script2.R : 3 (60.0%)
@@ -652,7 +652,7 @@ files.
 
 print(x, context = c(0L, 3L))
 #> <seekr::match[5]> 2 sources
-#> Common Path: /tmp/Rtmp4fmytJ/seekr-example/extdata
+#> Common Path: /tmp/RtmppGZ8VL/seekr-example/extdata
 #> 
 #> script1.R [2]
 #> [1] --  1 | add_one <- function(x) {
@@ -703,7 +703,7 @@ vector.
 
 x[!grepl("safe", field(x, "match"))]
 #> <seekr::match[3]> 2 sources
-#> Common Path: /tmp/Rtmp4fmytJ/seekr-example/extdata
+#> Common Path: /tmp/RtmppGZ8VL/seekr-example/extdata
 #> 
 #> script1.R [2]
 #> [1] --  1 | add_one <- function(x) {
@@ -726,7 +726,7 @@ fields of the `seekr_match` vector.
 xf <- x |> filter_match(!grepl("safe", match))
 xf
 #> <seekr::match[3]> 2 sources
-#> Common Path: /tmp/Rtmp4fmytJ/seekr-example/extdata
+#> Common Path: /tmp/RtmppGZ8VL/seekr-example/extdata
 #> 
 #> script1.R [2]
 #> [1] --  1 | add_one <- function(x) {
@@ -778,7 +778,7 @@ inspected or filtered.
 field(xf, "replacement") = toupper(field(xf, "replacement"))
 print(xf, context = c(0, 2))
 #> <seekr::match[3]> 2 sources
-#> Common Path: /tmp/Rtmp4fmytJ/seekr-example/extdata
+#> Common Path: /tmp/RtmppGZ8VL/seekr-example/extdata
 #> 
 #> script1.R [2]
 #> [1] --  1 | add_one <- function(x) {
@@ -852,7 +852,7 @@ We can now see that our matches have been replaced.
 seekr("(?i)([a-z]+)_([a-z]+)(?= <- function)") |> 
   print(context = c(0L, 3L))
 #> <seekr::match[5]> 2 sources
-#> Common Path: /tmp/Rtmp4fmytJ/seekr-example/extdata
+#> Common Path: /tmp/RtmppGZ8VL/seekr-example/extdata
 #> 
 #> script1.R [2]
 #> [1] ->  1 | ONE_ADD <- function(x) {
@@ -896,8 +896,8 @@ bck
 #> # A tibble: 2 × 9
 #>      id created_at          operation description            original                                       backup original_exists backup_exists  size
 #>   <int> <dttm>              <chr>     <chr>                  <chr>                                          <chr>  <lgl>           <lgl>         <fs:>
-#> 1     1 2026-07-14 15:12:02 replace   Inverse function names /tmp/Rtmp4fmytJ/seekr-example/extdata/script1… /tmp/… TRUE            TRUE            161
-#> 2     1 2026-07-14 15:12:02 replace   Inverse function names /tmp/Rtmp4fmytJ/seekr-example/extdata/script2… /tmp/… TRUE            TRUE            279
+#> 1     1 2026-07-31 12:44:53 replace   Inverse function names /tmp/RtmppGZ8VL/seekr-example/extdata/script1… /tmp/… TRUE            TRUE            161
+#> 2     1 2026-07-31 12:44:53 replace   Inverse function names /tmp/RtmppGZ8VL/seekr-example/extdata/script2… /tmp/… TRUE            TRUE            279
 ```
 
 Use
@@ -926,10 +926,10 @@ list_backups()
 #> # A tibble: 4 × 9
 #>      id created_at          operation description                                       original            backup original_exists backup_exists  size
 #>   <int> <dttm>              <chr>     <chr>                                             <chr>               <chr>  <lgl>           <lgl>         <fs:>
-#> 1     2 2026-07-14 15:12:03 restore   restore after reversing function names by mistake /tmp/Rtmp4fmytJ/se… /tmp/… TRUE            TRUE            161
-#> 2     2 2026-07-14 15:12:03 restore   restore after reversing function names by mistake /tmp/Rtmp4fmytJ/se… /tmp/… TRUE            TRUE            279
-#> 3     1 2026-07-14 15:12:02 replace   Inverse function names                            /tmp/Rtmp4fmytJ/se… /tmp/… TRUE            TRUE            161
-#> 4     1 2026-07-14 15:12:02 replace   Inverse function names                            /tmp/Rtmp4fmytJ/se… /tmp/… TRUE            TRUE            279
+#> 1     2 2026-07-31 12:44:53 restore   restore after reversing function names by mistake /tmp/RtmppGZ8VL/se… /tmp/… TRUE            TRUE            161
+#> 2     2 2026-07-31 12:44:53 restore   restore after reversing function names by mistake /tmp/RtmppGZ8VL/se… /tmp/… TRUE            TRUE            279
+#> 3     1 2026-07-31 12:44:53 replace   Inverse function names                            /tmp/RtmppGZ8VL/se… /tmp/… TRUE            TRUE            161
+#> 4     1 2026-07-31 12:44:53 replace   Inverse function names                            /tmp/RtmppGZ8VL/se… /tmp/… TRUE            TRUE            279
 ```
 
 After restoring, the original matches are back.
@@ -939,7 +939,7 @@ After restoring, the original matches are back.
 after_restore <- seekr("([a-z]+)_([a-z]+)(?= <- function)")
 print(after_restore, context = c(0L, 3L))
 #> <seekr::match[5]> 2 sources
-#> Common Path: /tmp/Rtmp4fmytJ/seekr-example/extdata
+#> Common Path: /tmp/RtmppGZ8VL/seekr-example/extdata
 #> 
 #> script1.R [2]
 #> [1] ->  1 | add_one <- function(x) {
