@@ -230,6 +230,10 @@ test_that("assert_pattern() rejects NA", {
   expect_error(assert_pattern(NA_character_), class = "seekr_error_na")
 })
 
+test_that("assert_pattern() rejects empty string", {
+  expect_error(assert_pattern(""), class = "seekr_error_empty_string")
+})
+
 test_that("assert_pattern() rejects character vectors of length > 1", {
   expect_error(assert_pattern(c("foo", "bar")), class = "seekr_error_length")
 })

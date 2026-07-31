@@ -229,6 +229,10 @@ assert_pattern = function(
     call = call
   )
 
+  if (!is.null(x) && !is.na(x)) {
+    assert_non_empty_string(x, arg = arg, call = call)
+  }
+
   return(x)
 }
 
