@@ -38,8 +38,8 @@ match start and end within their respective lines.}
 
 \item{match}{A character vector. The exact text matched.}
 
-\item{replacement}{A character vector. The staged replacement for each
-match. \code{NA} indicates no replacement is staged.}
+\item{replacement}{A character vector. The planned replacement for each
+match. \code{NA} indicates no replacement is planned.}
 
 \item{before}{A character vector. Context lines preceding each match.}
 
@@ -136,7 +136,7 @@ c(x, y)
 vectors.
 \item \code{\link[=print.seekr_match]{print.seekr_match()}} and \code{\link[=summary.seekr_match]{summary.seekr_match()}} to inspect results.
 \item \code{\link[=filter_match]{filter_match()}} to subset matches before replacing.
-\item \code{\link[=replace_files]{replace_files()}} to apply staged replacements.
+\item \code{\link[=replace_files]{replace_files()}} to apply planned replacements.
 \item \code{\link[=empty_stage]{empty_stage()}} and \code{\link[=exclusions]{exclusions()}} to diagnose empty results.
 }
 }

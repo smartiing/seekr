@@ -12,7 +12,7 @@ match_text(text, path, pattern, replacement = NULL, ..., context = 5L)
 \item{path}{Source identifier associated with \code{text}. This is stored in the
 resulting \code{\link{seekr_match}} object and used later for inspection and
 diagnostics. It may be a real file path, but it does not need to point to an
-existing file unless the result is later passed to \code{\link[=replace_files]{replace_files()}}.}
+existing file.}
 
 \item{pattern}{Pattern to search for, matched using \link[stringr:stringr]{stringr} (ICU regular
 expressions). Either:
@@ -27,8 +27,7 @@ expressions). Either:
 \item{replacement}{Replacement to associate with each match. Replacements are
 computed immediately during the search and stored in the result. Either:
 \itemize{
-\item \code{NULL} (default): no replacement. \code{\link[=replace_files]{replace_files()}} cannot be called
-without setting replacements first.
+\item \code{NULL} (default): no replacement.
 \item A plain string, used literally as replacement text.
 \item A string with backreferences of the form \verb{\\1}, \verb{\\2}, etc., replaced
 with the corresponding capture group from \code{pattern}.

@@ -91,6 +91,6 @@ y <-
 \item \link{seekr_match} for the list of available fields.
 \item \code{\link[=filter_match]{filter_match()}} for simpler subsetting that does not require conversion.
 \item \code{\link[vctrs:field]{vctrs::field()}} to access or modify a single field in place.
-\item \code{\link[=replace_files]{replace_files()}} to apply staged replacements after converting back.
+\item \code{\link[=replace_files]{replace_files()}} to apply planned replacements after converting back.
 }
 }

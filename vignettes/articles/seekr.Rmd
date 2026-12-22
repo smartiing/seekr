@@ -36,7 +36,7 @@ knitr::opts_knit$set(root.dir = path)
 
 `seekr` turns search-and-replace across files into an explicit workflow.
 
-This article gives a detailed walkthrough of that workflow. It starts from the basic steps—listing files, filtering files, and finding matches—and then shows how matches can be inspected, filtered, updated, replaced, and restored.
+This article gives a detailed walkthrough of that workflow. It starts from the basic steps (listing files, filtering files, and finding matches), and then shows how matches can be inspected, filtered, updated, replaced, and restored.
 
 The examples use a temporary copy of the example files shipped with `seekr`, so they are safe to modify.
 

@@ -44,7 +44,7 @@
 #' # Keep only R files
 #' filter_files(files, extension = "R")
 #'
-#' Keep only script files
+#' # Keep only script files
 #' filter_files(files, path_pattern = "script")
 #'
 #' # Exclude files larger than 1 MB

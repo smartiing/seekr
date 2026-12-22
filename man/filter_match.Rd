@@ -55,23 +55,16 @@ ext_path <- system.file("extdata", package = "seekr")
 x <- seekr("TODO|FIXME", path = ext_path)
 
 # Filter by line number
-filter_match(x, start_line > 10)
+filter_match(x, start_line == 1L)
 
 # Filter by file path
-filter_match(x, grepl("/R/", path))
+filter_match(x, grepl("script", path))
 
-# Filter by matched text
-filter_match(x, match == "TODO")
+# Combine conditions
+filter_match(x, match == "TODO", grepl("script", path))
 
 # Combine multiple conditions
-filter_match(x, match == "TODO", start_line > 10, grepl("/R/", path))
-
-# Equivalent base R subsetting (more verbose)
-x[
-  field(x, "match") == "TODO" &
-  field(x, "start_line") > 10 &
-  grepl("/R/", field(x, "path"))
-]
+filter_match(x, match == "TODO", start_line > 10, grepl("script", path))
 
 }
 \seealso{
@@ -79,6 +72,6 @@ x[
 \item \code{\link[vctrs:field]{vctrs::field()}} to access a field directly for use in base R subsetting.
 \item \code{\link[=as_tibble.seekr_match]{as_tibble.seekr_match()}} and \code{\link[=as_match]{as_match()}} for more complex workflows that
 require tabular manipulation.
-\item \code{\link[=replace_files]{replace_files()}} to apply staged replacements after filtering.
+\item \code{\link[=replace_files]{replace_files()}} to apply planned replacements after filtering.
 }
 }

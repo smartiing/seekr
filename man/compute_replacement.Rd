@@ -30,8 +30,7 @@ expressions). Either:
 \item{replacement}{Replacement to associate with each match. Replacements are
 computed immediately during the search and stored in the result. Either:
 \itemize{
-\item \code{NULL} (default): no replacement. \code{\link[=replace_files]{replace_files()}} cannot be called
-without setting replacements first.
+\item \code{NULL} (default): no replacement.
 \item A plain string, used literally as replacement text.
 \item A string with backreferences of the form \verb{\\1}, \verb{\\2}, etc., replaced
 with the corresponding capture group from \code{pattern}.

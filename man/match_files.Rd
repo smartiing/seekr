@@ -30,8 +30,7 @@ expressions). Either:
 \item{replacement}{Replacement to associate with each match. Replacements are
 computed immediately during the search and stored in the result. Either:
 \itemize{
-\item \code{NULL} (default): no replacement. \code{\link[=replace_files]{replace_files()}} cannot be called
-without setting replacements first.
+\item \code{NULL} (default): no replacement.
 \item A plain string, used literally as replacement text.
 \item A string with backreferences of the form \verb{\\1}, \verb{\\2}, etc., replaced
 with the corresponding capture group from \code{pattern}.
@@ -90,8 +89,8 @@ It is  the third and final step of the \code{\link[=seek]{seek()}} pipeline, app
 \code{\link[=list_files]{list_files()}} and \code{\link[=filter_files]{filter_files()}}.
 }
 \note{
-For advanced use cases where you want to search for a pattern in-memory text,
-see \code{\link[=match_text]{match_text()}}.
+For advanced use cases where you want to search for a pattern in text already
+held in memory, see \code{\link[=match_text]{match_text()}}.
 }
 \examples{
 ext_path <- system.file("extdata", package = "seekr")
@@ -103,14 +102,14 @@ match_files(files, "TODO")
 # Capture more context lines
 match_files(files, "TODO", context = 10L)
 
-# Stage a replacement
-match_files(files, "old_fn", replacement = "new_fn")
+# Prepare some replacements
+match_files(files, "TODO", "DONE")
 
 }
 \seealso{
 \itemize{
 \item \code{\link[=match_text]{match_text()}} to search for a pattern in in-memory text.
 \item \code{\link[=filter_files]{filter_files()}} to filter files before matching.
-\item \code{\link[=replace_files]{replace_files()}} to apply staged replacements.
+\item \code{\link[=replace_files]{replace_files()}} to apply planned replacements.
 }
 }

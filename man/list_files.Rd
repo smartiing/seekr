@@ -45,10 +45,13 @@ A character vector of normalized absolute file paths. Returns an
 empty character vector if no files are found or if \code{path} is empty.
 }
 \description{
-\code{\link[=list_files]{list_files()}} starts from \code{path} and lists candidate files. It can recurse
-into subdirectories with \code{recurse}, include hidden files and directories with
-\code{all}, and optionally restrict discovery inside Git repositories with
-\code{use_git}. It is the first step of the \code{\link[=seek]{seek()}} pipeline.
+\code{\link[=list_files]{list_files()}} starts from \code{path} and can \code{recurse} into subdirectories to
+list files. By default, not \code{all} files are listed, with hidden files and
+directories excluded. It can also \code{use_git} to restrict file discovery. It is
+the first step of the \code{\link[=seek]{seek()}} pipeline.
+\itemize{
+\item \strong{\code{\link[=list_files]{list_files()}}}
+}
 
 Listing is intentionally simple: it does not know about patterns, extensions,
 file sizes, or MIME types. Its only job is to turn directories into a

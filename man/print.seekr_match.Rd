@@ -32,7 +32,7 @@ Invisibly returns the original \code{\link{seekr_match}} vector \code{x}.
 \description{
 \code{print()} displays a \code{\link{seekr_match}} vector in a readable console format,
 grouped by source. Each printed match is shown with its source, match index,
-line number, matched text, and, when available, its staged replacement.
+line number, matched text, and, when available, its planned replacement.
 
 The amount of output can be controlled with \code{n}, which limits the number of
 matches printed. \code{context} controls how many surrounding lines are

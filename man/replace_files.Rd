@@ -15,8 +15,8 @@ replace_files(
 )
 }
 \arguments{
-\item{x}{A \code{\link{seekr_match}} object with replacement values. Typically created
-by \code{\link[=seek]{seek()}}, \code{\link[=seekr]{seekr()}}, \code{\link[=match_files]{match_files()}}, or \code{\link[=match_text]{match_text()}}. Replacement field
+\item{x}{A \code{\link{seekr_match}} object with replacement values created
+by \code{\link[=seek]{seek()}}/\code{\link[=seekr]{seekr()}} or \code{\link[=match_files]{match_files()}}. Replacement field
 must be set for all matches, either computed when searching for matches or
 modified manually before calling \code{replace_files()}.}
 
@@ -170,7 +170,7 @@ unlink(backup_dir, recursive = TRUE)
 }
 \seealso{
 \itemize{
-\item \code{\link[=seek]{seek()}} and \code{\link[=seekr]{seekr()}} to create matches with staged replacements.
+\item \code{\link[=seek]{seek()}} and \code{\link[=seekr]{seekr()}} to create matches with planned replacements.
 \item \code{\link[=filter_match]{filter_match()}} to keep only some matches before replacing.
 \item \code{\link[=list_backups]{list_backups()}} and \code{\link[=last_backup]{last_backup()}} to inspect backups.
 \item \code{\link[=restore_files]{restore_files()}} and \code{\link[=restore_files_interactive]{restore_files_interactive()}} to restore files.

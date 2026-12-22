@@ -23,8 +23,7 @@ filter_files(
 Either:
 \itemize{
 \item \code{NULL} (default): no filtering by extension; all extensions are kept.
-\item A character vector of extensions to keep, with or without a leading dot
-(e.g. \code{c("R", ".Rmd", "qmd")}).
+\item A character vector of extensions to keep (e.g. \code{c("R", ".Rmd", "qmd")}).
 }
 
 Extensions are normalized before matching: leading dots are stripped,
@@ -97,8 +96,8 @@ files <- list_files(path = ext_path)
 # Keep only R files
 filter_files(files, extension = "R")
 
-# Keep only files in the R/ subfolder
-filter_files(files, path_pattern = "/R/")
+# Keep only script files
+filter_files(files, path_pattern = "script")
 
 # Exclude files larger than 1 MB
 filter_files(files, max_file_size = fs::fs_bytes("1MB"))

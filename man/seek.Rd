@@ -52,8 +52,7 @@ expressions). Either:
 \item{replacement}{Replacement to associate with each match. Replacements are
 computed immediately during the search and stored in the result. Either:
 \itemize{
-\item \code{NULL} (default): no replacement. \code{\link[=replace_files]{replace_files()}} cannot be called
-without setting replacements first.
+\item \code{NULL} (default): no replacement.
 \item A plain string, used literally as replacement text.
 \item A string with backreferences of the form \verb{\\1}, \verb{\\2}, etc., replaced
 with the corresponding capture group from \code{pattern}.
@@ -91,8 +90,7 @@ be installed and available on \code{PATH}.}
 Either:
 \itemize{
 \item \code{NULL} (default): no filtering by extension; all extensions are kept.
-\item A character vector of extensions to keep, with or without a leading dot
-(e.g. \code{c("R", ".Rmd", "qmd")}).
+\item A character vector of extensions to keep (e.g. \code{c("R", ".Rmd", "qmd")}).
 }
 
 Extensions are normalized before matching: leading dots are stripped,
@@ -178,9 +176,9 @@ blocks of \code{\link[=seek]{seek()}}. They can be called individually when you 
 control over each step.
 \subsection{Steps}{
 \itemize{
-\item \strong{\code{\link[=list_files]{list_files()}}} starts from \code{path}, optionally \code{use_git} to restrict file
-discovery, and \code{recurse}s into subdirectories to list files.  By default, not
-\code{all} files are listed, with hidden files and directories excluded.
+\item \strong{\code{\link[=list_files]{list_files()}}} starts from \code{path} and can \code{recurse} into subdirectories
+to list files. By default, not \code{all} files are listed, with hidden files and
+directories excluded. It can also \code{use_git} to restrict file discovery.
 \item \strong{\code{\link[=filter_files]{filter_files()}}} keeps files matching \code{extension} and \code{path_pattern} and
 not exceeding \code{max_file_size}. Finally, the \code{exclude} functions are applied to
 the remaining files, discarding common non-text or irrelevant files by default.

@@ -30,7 +30,7 @@ files, matches/replacements, extensions, and encodings. Print it with
 \code{summary()} produces a compact overview of a \code{\link{seekr_match}} vector:
 the most frequent files, matched texts, file extensions, and encodings.
 
-When replacements are staged, matched texts are displayed together with their
+When replacements are planned, matched texts are displayed together with their
 replacement preview, giving a high-level picture of what \code{\link[=replace_files]{replace_files()}}
 would change.
 }

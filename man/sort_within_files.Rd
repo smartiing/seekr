@@ -28,7 +28,7 @@ in which files are displayed or processed.
 \examples{
 ext_path <- system.file("extdata", package = "seekr")
 x <- seekr("TODO", path = ext_path)
-y <- seekr("FIXME", path = ext_path)
+y <- seekr("function", path = ext_path)
 
 # Combine and reorder within files without changing file order
 z <- vctrs::vec_c(x, y)
