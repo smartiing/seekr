@@ -56,8 +56,6 @@ match_files(
   immediately during the search and stored in the result. Either:
 
   - `NULL` (default): no replacement.
-    [`replace_files()`](https://smartiing.github.io/seekr/reference/replace_files.md)
-    cannot be called without setting replacements first.
 
   - A plain string, used literally as replacement text.
 
@@ -130,8 +128,8 @@ warning. Other read or decoding errors abort.
 
 ## Note
 
-For advanced use cases where you want to search for a pattern in-memory
-text, see
+For advanced use cases where you want to search for a pattern in text
+already held in memory, see
 [`match_text()`](https://smartiing.github.io/seekr/reference/match_text.md).
 
 ## See also
@@ -143,7 +141,7 @@ text, see
   to filter files before matching.
 
 - [`replace_files()`](https://smartiing.github.io/seekr/reference/replace_files.md)
-  to apply staged replacements.
+  to apply planned replacements.
 
 ## Examples
 
@@ -165,7 +163,11 @@ match_files(files, "TODO", context = 10L)
 #> [1] -> 1 | # TODO: optimize this function
 #> 
 
-# Stage a replacement
-match_files(files, "old_fn", replacement = "new_fn")
-#> <seekr::match[0]> 0 sources
+# Prepare some replacements
+match_files(files, "TODO", "DONE")
+#> <seekr::match[1]> 1 source
+#> /home/runner/work/_temp/Library/seekr/extdata/script2.R [1]
+#> [1] -- 1 | # TODO: optimize this function
+#>     ++ 1 | # DONE: optimize this function
+#> 
 ```

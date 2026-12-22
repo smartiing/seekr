@@ -71,7 +71,7 @@ mistakes from implicit recycling or incomplete conditions.
   for more complex workflows that require tabular manipulation.
 
 - [`replace_files()`](https://smartiing.github.io/seekr/reference/replace_files.md)
-  to apply staged replacements after filtering.
+  to apply planned replacements after filtering.
 
 ## Examples
 
@@ -80,29 +80,27 @@ ext_path <- system.file("extdata", package = "seekr")
 x <- seekr("TODO|FIXME", path = ext_path)
 
 # Filter by line number
-filter_match(x, start_line > 10)
-#> <seekr::match[0]> 0 sources
+filter_match(x, start_line == 1L)
+#> <seekr::match[1]> 1 source
+#> /home/runner/work/_temp/Library/seekr/extdata/script2.R [1]
+#> [1] -> 1 | # TODO: optimize this function
+#> 
 
 # Filter by file path
-filter_match(x, grepl("/R/", path))
-#> <seekr::match[0]> 0 sources
+filter_match(x, grepl("script", path))
+#> <seekr::match[1]> 1 source
+#> /home/runner/work/_temp/Library/seekr/extdata/script2.R [1]
+#> [1] -> 1 | # TODO: optimize this function
+#> 
 
-# Filter by matched text
-filter_match(x, match == "TODO")
+# Combine conditions
+filter_match(x, match == "TODO", grepl("script", path))
 #> <seekr::match[1]> 1 source
 #> /home/runner/work/_temp/Library/seekr/extdata/script2.R [1]
 #> [1] -> 1 | # TODO: optimize this function
 #> 
 
 # Combine multiple conditions
-filter_match(x, match == "TODO", start_line > 10, grepl("/R/", path))
-#> <seekr::match[0]> 0 sources
-
-# Equivalent base R subsetting (more verbose)
-x[
-  field(x, "match") == "TODO" &
-  field(x, "start_line") > 10 &
-  grepl("/R/", field(x, "path"))
-]
+filter_match(x, match == "TODO", start_line > 10, grepl("script", path))
 #> <seekr::match[0]> 0 sources
 ```

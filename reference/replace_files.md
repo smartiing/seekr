@@ -30,12 +30,10 @@ replace_files(
 
   A
   [`seekr_match`](https://smartiing.github.io/seekr/reference/seekr_match.md)
-  object with replacement values. Typically created by
-  [`seek()`](https://smartiing.github.io/seekr/reference/seek.md),
-  [`seekr()`](https://smartiing.github.io/seekr/reference/seek.md),
-  [`match_files()`](https://smartiing.github.io/seekr/reference/match_files.md),
+  object with replacement values created by
+  [`seek()`](https://smartiing.github.io/seekr/reference/seek.md)/[`seekr()`](https://smartiing.github.io/seekr/reference/seek.md)
   or
-  [`match_text()`](https://smartiing.github.io/seekr/reference/match_text.md).
+  [`match_files()`](https://smartiing.github.io/seekr/reference/match_files.md).
   Replacement field must be set for all matches, either computed when
   searching for matches or modified manually before calling
   `replace_files()`.
@@ -137,7 +135,7 @@ read, write, or create backups, use
 
 - [`seek()`](https://smartiing.github.io/seekr/reference/seek.md) and
   [`seekr()`](https://smartiing.github.io/seekr/reference/seek.md) to
-  create matches with staged replacements.
+  create matches with planned replacements.
 
 - [`filter_match()`](https://smartiing.github.io/seekr/reference/filter_match.md)
   to keep only some matches before replacing.
@@ -171,7 +169,7 @@ writeLines("y <- old_name(2)", file2)
 x <- seekr("old_name", replacement = "new_name", path = project_dir)
 x
 #> <seekr::match[2]> 2 sources
-#> Common Path: /tmp/Rtmpppsxnx/seekr_project1c8e190c8a71
+#> Common Path: /tmp/RtmpkmrUkp/seekr_project1951336210b6
 #> 
 #> script1.R [1]
 #> [1] -- 1 | old_name <- function(x) x + 1
@@ -198,8 +196,8 @@ list_backups(backup_dir = backup_dir)
 #> # A tibble: 2 × 9
 #>      id created_at          operation description original                backup
 #>   <int> <dttm>              <chr>     <chr>       <chr>                   <chr> 
-#> 1     1 2026-12-15 10:13:45 replace   NA          /tmp/Rtmpppsxnx/seekr_… /tmp/…
-#> 2     1 2026-12-15 10:13:45 replace   NA          /tmp/Rtmpppsxnx/seekr_… /tmp/…
+#> 1     1 2026-12-22 10:45:05 replace   NA          /tmp/RtmpkmrUkp/seekr_… /tmp/…
+#> 2     1 2026-12-22 10:45:05 replace   NA          /tmp/RtmpkmrUkp/seekr_… /tmp/…
 #> # ℹ 3 more variables: original_exists <lgl>, backup_exists <lgl>,
 #> #   size <fs::bytes>
 
@@ -227,10 +225,10 @@ list_backups(backup_dir = backup_dir)
 #> # A tibble: 4 × 9
 #>      id created_at          operation description original                backup
 #>   <int> <dttm>              <chr>     <chr>       <chr>                   <chr> 
-#> 1     2 2026-12-15 10:13:45 restore   NA          /tmp/Rtmpppsxnx/seekr_… /tmp/…
-#> 2     2 2026-12-15 10:13:45 restore   NA          /tmp/Rtmpppsxnx/seekr_… /tmp/…
-#> 3     1 2026-12-15 10:13:45 replace   NA          /tmp/Rtmpppsxnx/seekr_… /tmp/…
-#> 4     1 2026-12-15 10:13:45 replace   NA          /tmp/Rtmpppsxnx/seekr_… /tmp/…
+#> 1     2 2026-12-22 10:45:05 restore   NA          /tmp/RtmpkmrUkp/seekr_… /tmp/…
+#> 2     2 2026-12-22 10:45:05 restore   NA          /tmp/RtmpkmrUkp/seekr_… /tmp/…
+#> 3     1 2026-12-22 10:45:05 replace   NA          /tmp/RtmpkmrUkp/seekr_… /tmp/…
+#> 4     1 2026-12-22 10:45:05 replace   NA          /tmp/RtmpkmrUkp/seekr_… /tmp/…
 #> # ℹ 3 more variables: original_exists <lgl>, backup_exists <lgl>,
 #> #   size <fs::bytes>
 
@@ -243,7 +241,7 @@ readLines(file2)
 # The original pattern is found again
 seekr("old_name", path = project_dir)
 #> <seekr::match[2]> 2 sources
-#> Common Path: /tmp/Rtmpppsxnx/seekr_project1c8e190c8a71
+#> Common Path: /tmp/RtmpkmrUkp/seekr_project1951336210b6
 #> 
 #> script1.R [1]
 #> [1] -> 1 | old_name <- function(x) x + 1

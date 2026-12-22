@@ -129,7 +129,7 @@ implicit recycling or incomplete conditions.</p>
 <ul><li><p><code><a href="https://vctrs.r-lib.org/reference/fields.html" class="external-link">vctrs::field()</a></code> to access a field directly for use in base R subsetting.</p></li>
 <li><p><code><a href="as_tibble.seekr_match.html">as_tibble.seekr_match()</a></code> and <code><a href="as_tibble.seekr_match.html">as_match()</a></code> for more complex workflows that
 require tabular manipulation.</p></li>
-<li><p><code><a href="replace_files.html">replace_files()</a></code> to apply staged replacements after filtering.</p></li>
+<li><p><code><a href="replace_files.html">replace_files()</a></code> to apply planned replacements after filtering.</p></li>
 </ul></div>
     </div>
 
@@ -139,30 +139,28 @@ require tabular manipulation.</p></li>
 <span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="seek.html">seekr</a></span><span class="op">(</span><span class="st">"TODO|FIXME"</span>, path <span class="op">=</span> <span class="va">ext_path</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Filter by line number</span></span></span>
-<span class="r-in"><span><span class="fu">filter_match</span><span class="op">(</span><span class="va">x</span>, <span class="va">start_line</span> <span class="op">&gt;</span> <span class="fl">10</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;seekr::match[0]&gt;<span style="color: #767676;"> 0 sources</span></span>
+<span class="r-in"><span><span class="fu">filter_match</span><span class="op">(</span><span class="va">x</span>, <span class="va">start_line</span> <span class="op">==</span> <span class="fl">1L</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;seekr::match[1]&gt;<span style="color: #767676;"> 1 source</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB;">/home/runner/work/_temp/Library/seekr/extdata/script2.R</span> <span style="color: #767676;">[1]</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -&gt; 1 <span style="color: #767676;">|</span> # <span style="color: #00BBBB;">TODO</span>: optimize this function</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Filter by file path</span></span></span>
-<span class="r-in"><span><span class="fu">filter_match</span><span class="op">(</span><span class="va">x</span>, <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"/R/"</span>, <span class="va">path</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;seekr::match[0]&gt;<span style="color: #767676;"> 0 sources</span></span>
+<span class="r-in"><span><span class="fu">filter_match</span><span class="op">(</span><span class="va">x</span>, <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"script"</span>, <span class="va">path</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;seekr::match[1]&gt;<span style="color: #767676;"> 1 source</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB;">/home/runner/work/_temp/Library/seekr/extdata/script2.R</span> <span style="color: #767676;">[1]</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -&gt; 1 <span style="color: #767676;">|</span> # <span style="color: #00BBBB;">TODO</span>: optimize this function</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Filter by matched text</span></span></span>
-<span class="r-in"><span><span class="fu">filter_match</span><span class="op">(</span><span class="va">x</span>, <span class="va">match</span> <span class="op">==</span> <span class="st">"TODO"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># Combine conditions</span></span></span>
+<span class="r-in"><span><span class="fu">filter_match</span><span class="op">(</span><span class="va">x</span>, <span class="va">match</span> <span class="op">==</span> <span class="st">"TODO"</span>, <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"script"</span>, <span class="va">path</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;seekr::match[1]&gt;<span style="color: #767676;"> 1 source</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB;">/home/runner/work/_temp/Library/seekr/extdata/script2.R</span> <span style="color: #767676;">[1]</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] -&gt; 1 <span style="color: #767676;">|</span> # <span style="color: #00BBBB;">TODO</span>: optimize this function</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Combine multiple conditions</span></span></span>
-<span class="r-in"><span><span class="fu">filter_match</span><span class="op">(</span><span class="va">x</span>, <span class="va">match</span> <span class="op">==</span> <span class="st">"TODO"</span>, <span class="va">start_line</span> <span class="op">&gt;</span> <span class="fl">10</span>, <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"/R/"</span>, <span class="va">path</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;seekr::match[0]&gt;<span style="color: #767676;"> 0 sources</span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Equivalent base R subsetting (more verbose)</span></span></span>
-<span class="r-in"><span><span class="va">x</span><span class="op">[</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="https://vctrs.r-lib.org/reference/fields.html" class="external-link">field</a></span><span class="op">(</span><span class="va">x</span>, <span class="st">"match"</span><span class="op">)</span> <span class="op">==</span> <span class="st">"TODO"</span> <span class="op">&amp;</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="https://vctrs.r-lib.org/reference/fields.html" class="external-link">field</a></span><span class="op">(</span><span class="va">x</span>, <span class="st">"start_line"</span><span class="op">)</span> <span class="op">&gt;</span> <span class="fl">10</span> <span class="op">&amp;</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"/R/"</span>, <span class="fu"><a href="https://vctrs.r-lib.org/reference/fields.html" class="external-link">field</a></span><span class="op">(</span><span class="va">x</span>, <span class="st">"path"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">]</span></span></span>
+<span class="r-in"><span><span class="fu">filter_match</span><span class="op">(</span><span class="va">x</span>, <span class="va">match</span> <span class="op">==</span> <span class="st">"TODO"</span>, <span class="va">start_line</span> <span class="op">&gt;</span> <span class="fl">10</span>, <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"script"</span>, <span class="va">path</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;seekr::match[0]&gt;<span style="color: #767676;"> 0 sources</span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

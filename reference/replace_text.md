@@ -40,12 +40,12 @@ replacements stored in `x`.
 text that was searched when the matches were created. If the text has
 changed, replacement is considered unsafe and the function aborts.
 
-Matches are replaced from the end of the file to the beginning, so
+Matches are replaced from the end of the text to the beginning, so
 earlier replacements do not shift the recorded positions of later
 replacements.
 
 `replace_text()` requires `x` to contain matches from a single source,
-the one corresponding to text.
+the one corresponding to `text`
 
 ## See also
 

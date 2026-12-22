@@ -10,9 +10,9 @@ control over each step.
 Steps
 
 
-list_files() starts from path, optionally use_git to restrict file
-discovery, and recurses into subdirectories to list files.  By default, not
-all files are listed, with hidden files and directories excluded.
+list_files() starts from path and can recurse into subdirectories
+to list files. By default, not all files are listed, with hidden files and
+directories excluded. It can also use_git to restrict file discovery.
 filter_files() keeps files matching extension and path_pattern and
 not exceeding max_file_size. Finally, the exclude functions are applied to
 the remaining files, discarding common non-text or irrelevant files by default.
@@ -33,9 +33,9 @@ control over each step.
 Steps
 
 
-list_files() starts from path, optionally use_git to restrict file
-discovery, and recurses into subdirectories to list files.  By default, not
-all files are listed, with hidden files and directories excluded.
+list_files() starts from path and can recurse into subdirectories
+to list files. By default, not all files are listed, with hidden files and
+directories excluded. It can also use_git to restrict file discovery.
 filter_files() keeps files matching extension and path_pattern and
 not exceeding max_file_size. Finally, the exclude functions are applied to
 the remaining files, discarding common non-text or irrelevant files by default.
@@ -97,9 +97,9 @@ blocks of <code>seek()</code>. They can be called individually when you need mor
 control over each step.</p><div class="section">
 <h3 id="steps">Steps<a class="anchor" aria-label="anchor" href="#steps"></a></h3>
 
-<ul><li><p><strong><code><a href="list_files.html">list_files()</a></code></strong> starts from <code>path</code>, optionally <code>use_git</code> to restrict file
-discovery, and <code>recurse</code>s into subdirectories to list files.  By default, not
-<code>all</code> files are listed, with hidden files and directories excluded.</p></li>
+<ul><li><p><strong><code><a href="list_files.html">list_files()</a></code></strong> starts from <code>path</code> and can <code>recurse</code> into subdirectories
+to list files. By default, not <code>all</code> files are listed, with hidden files and
+directories excluded. It can also <code>use_git</code> to restrict file discovery.</p></li>
 <li><p><strong><code><a href="filter_files.html">filter_files()</a></code></strong> keeps files matching <code>extension</code> and <code>path_pattern</code> and
 not exceeding <code>max_file_size</code>. Finally, the <code>exclude</code> functions are applied to
 the remaining files, discarding common non-text or irrelevant files by default.</p></li>
@@ -162,8 +162,7 @@ expressions). Either:</p><ul><li><p>A string, automatically wrapped as <code><a 
 
 <dt id="arg-replacement">replacement<a class="anchor" aria-label="anchor" href="#arg-replacement"></a></dt>
 <dd><p>Replacement to associate with each match. Replacements are
-computed immediately during the search and stored in the result. Either:</p><ul><li><p><code>NULL</code> (default): no replacement. <code><a href="replace_files.html">replace_files()</a></code> cannot be called
-without setting replacements first.</p></li>
+computed immediately during the search and stored in the result. Either:</p><ul><li><p><code>NULL</code> (default): no replacement.</p></li>
 <li><p>A plain string, used literally as replacement text.</p></li>
 <li><p>A string with backreferences of the form <code>\1</code>, <code>\2</code>, etc., replaced
 with the corresponding capture group from <code>pattern</code>.</p></li>
@@ -209,8 +208,7 @@ be installed and available on <code>PATH</code>.</p></dd>
 <dt id="arg-extension">extension<a class="anchor" aria-label="anchor" href="#arg-extension"></a></dt>
 <dd><p>Optional character vector of file extensions to keep.
 Either:</p><ul><li><p><code>NULL</code> (default): no filtering by extension; all extensions are kept.</p></li>
-<li><p>A character vector of extensions to keep, with or without a leading dot
-(e.g. <code>c("R", ".Rmd", "qmd")</code>).</p></li>
+<li><p>A character vector of extensions to keep (e.g. <code>c("R", ".Rmd", "qmd")</code>).</p></li>
 </ul><p>Extensions are normalized before matching: leading dots are stripped,
 matching is case-insensitive, and duplicates are ignored. Only the last
 component of compound extensions is used (e.g. <code>"tar.gz"</code> uses <code>"gz"</code>),
@@ -353,7 +351,7 @@ empty during input, listing, filtering, or matching.</p>
 <span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu">seek</span><span class="op">(</span><span class="st">"TODO"</span>, path <span class="op">=</span> <span class="va">example_dir</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;seekr::match[2]&gt;<span style="color: #767676;"> 2 sources</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Common Path: <span style="color: #0000BB; font-weight: bold;">/tmp/Rtmpppsxnx/seekr-example1c8e6fcb654e</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Common Path: <span style="color: #0000BB; font-weight: bold;">/tmp/RtmpkmrUkp/seekr-example195138d81908</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB;">R/code.R</span> <span style="color: #767676;">[1]</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] -&gt; 2 <span style="color: #767676;">|</span>   # <span style="color: #00BBBB;">TODO</span>: rename foo</span>
@@ -365,7 +363,7 @@ empty during input, listing, filtering, or matching.</p>
 <span class="r-in"><span><span class="co"># Search only in R files</span></span></span>
 <span class="r-in"><span><span class="fu">seek</span><span class="op">(</span><span class="st">"TODO"</span>, path <span class="op">=</span> <span class="va">example_dir</span>, extension <span class="op">=</span> <span class="st">"R"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;seekr::match[2]&gt;<span style="color: #767676;"> 2 sources</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Common Path: <span style="color: #0000BB; font-weight: bold;">/tmp/Rtmpppsxnx/seekr-example1c8e6fcb654e</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Common Path: <span style="color: #0000BB; font-weight: bold;">/tmp/RtmpkmrUkp/seekr-example195138d81908</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB;">R/code.R</span> <span style="color: #767676;">[1]</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] -&gt; 2 <span style="color: #767676;">|</span>   # <span style="color: #00BBBB;">TODO</span>: rename foo</span>
@@ -377,14 +375,14 @@ empty during input, listing, filtering, or matching.</p>
 <span class="r-in"><span><span class="co"># Search only in a specific subfolder</span></span></span>
 <span class="r-in"><span><span class="fu">seek</span><span class="op">(</span><span class="st">"TODO"</span>, path <span class="op">=</span> <span class="va">example_dir</span>, path_pattern <span class="op">=</span> <span class="st">"/R/"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;seekr::match[1]&gt;<span style="color: #767676;"> 1 source</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB;">/tmp/Rtmpppsxnx/seekr-example1c8e6fcb654e/R/code.R</span> <span style="color: #767676;">[1]</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB;">/tmp/RtmpkmrUkp/seekr-example195138d81908/R/code.R</span> <span style="color: #767676;">[1]</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] -&gt; 2 <span style="color: #767676;">|</span>   # <span style="color: #00BBBB;">TODO</span>: rename foo</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># seekr() is a shortcut for searching R, R Markdown, and Quarto files</span></span></span>
 <span class="r-in"><span><span class="fu">seekr</span><span class="op">(</span><span class="st">"old_fn"</span>, path <span class="op">=</span> <span class="va">example_dir</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;seekr::match[1]&gt;<span style="color: #767676;"> 1 source</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB;">/tmp/Rtmpppsxnx/seekr-example1c8e6fcb654e/R/code.R</span> <span style="color: #767676;">[1]</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB;">/tmp/RtmpkmrUkp/seekr-example195138d81908/R/code.R</span> <span style="color: #767676;">[1]</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] -&gt; 1 <span style="color: #767676;">|</span> <span style="color: #00BBBB;">old_fn</span> &lt;- function(x) {</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
@@ -392,7 +390,7 @@ empty during input, listing, filtering, or matching.</p>
 <span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu">seek</span><span class="op">(</span><span class="st">"old_fn"</span>, <span class="st">"new_fn"</span>, path <span class="op">=</span> <span class="va">example_dir</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">x</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;seekr::match[1]&gt;<span style="color: #767676;"> 1 source</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB;">/tmp/Rtmpppsxnx/seekr-example1c8e6fcb654e/R/code.R</span> <span style="color: #767676;">[1]</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB;">/tmp/RtmpkmrUkp/seekr-example195138d81908/R/code.R</span> <span style="color: #767676;">[1]</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] -- 1 <span style="color: #767676;">|</span> <span style="color: #BB0000;">old_fn</span> &lt;- function(x) {</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     ++ 1 <span style="color: #767676;">|</span> <span style="color: #00BB00;">new_fn</span> &lt;- function(x) {</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -405,7 +403,7 @@ empty during input, listing, filtering, or matching.</p>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">x</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;seekr::match[6]&gt;<span style="color: #767676;"> 3 sources</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Common Path: <span style="color: #0000BB; font-weight: bold;">/tmp/Rtmpppsxnx/seekr-example1c8e6fcb654e</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Common Path: <span style="color: #0000BB; font-weight: bold;">/tmp/RtmpkmrUkp/seekr-example195138d81908</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB;">R/code.R</span> <span style="color: #767676;">[2]</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] -- 2 <span style="color: #767676;">|</span>   # TODO: rename <span style="color: #BB0000;">foo</span></span>
@@ -431,7 +429,7 @@ empty during input, listing, filtering, or matching.</p>
 <span class="r-in"><span><span class="fu"><a href="https://vctrs.r-lib.org/reference/fields.html" class="external-link">field</a></span><span class="op">(</span><span class="va">x</span>, <span class="st">"replacement"</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="fu"><a href="https://vctrs.r-lib.org/reference/fields.html" class="external-link">field</a></span><span class="op">(</span><span class="va">x</span>, <span class="st">"match"</span><span class="op">)</span> <span class="op">==</span> <span class="st">"foo"</span>, <span class="st">"bar"</span>, <span class="st">"foo"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">x</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;seekr::match[4]&gt;<span style="color: #767676;"> 2 sources</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Common Path: <span style="color: #0000BB; font-weight: bold;">/tmp/Rtmpppsxnx/seekr-example1c8e6fcb654e</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Common Path: <span style="color: #0000BB; font-weight: bold;">/tmp/RtmpkmrUkp/seekr-example195138d81908</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB;">R/code.R</span> <span style="color: #767676;">[2]</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] -- 2 <span style="color: #767676;">|</span>   # TODO: rename <span style="color: #BB0000;">foo</span></span>
@@ -465,9 +463,9 @@ empty during input, listing, filtering, or matching.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 3 × 7</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   path                excluded exclude_by_extension is_git_dir is_dependency_dir</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>            </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> /tmp/Rtmpppsxnx/se… FALSE    FALSE                FALSE      FALSE            </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> /tmp/Rtmpppsxnx/se… TRUE     TRUE                 <span style="color: #BB0000;">NA</span>         <span style="color: #BB0000;">NA</span>               </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> /tmp/Rtmpppsxnx/se… FALSE    FALSE                FALSE      FALSE            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> /tmp/RtmpkmrUkp/se… FALSE    FALSE                FALSE      FALSE            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> /tmp/RtmpkmrUkp/se… TRUE     TRUE                 <span style="color: #BB0000;">NA</span>         <span style="color: #BB0000;">NA</span>               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> /tmp/RtmpkmrUkp/se… FALSE    FALSE                FALSE      FALSE            </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 2 more variables: is_minified_file &lt;lgl&gt;, is_not_text_mime &lt;lgl&gt;</span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># empty_stage() explains where the pipeline became empty</span></span></span>

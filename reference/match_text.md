@@ -24,9 +24,7 @@ match_text(text, path, pattern, replacement = NULL, ..., context = 5L)
   resulting
   [`seekr_match`](https://smartiing.github.io/seekr/reference/seekr_match.md)
   object and used later for inspection and diagnostics. It may be a real
-  file path, but it does not need to point to an existing file unless
-  the result is later passed to
-  [`replace_files()`](https://smartiing.github.io/seekr/reference/replace_files.md).
+  file path, but it does not need to point to an existing file.
 
 - pattern:
 
@@ -52,8 +50,6 @@ match_text(text, path, pattern, replacement = NULL, ..., context = 5L)
   immediately during the search and stored in the result. Either:
 
   - `NULL` (default): no replacement.
-    [`replace_files()`](https://smartiing.github.io/seekr/reference/replace_files.md)
-    cannot be called without setting replacements first.
 
   - A plain string, used literally as replacement text.
 

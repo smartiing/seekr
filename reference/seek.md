@@ -19,9 +19,10 @@ individually when you need more control over each step.
 ### Steps
 
 - **[`list_files()`](https://smartiing.github.io/seekr/reference/list_files.md)**
-  starts from `path`, optionally `use_git` to restrict file discovery,
-  and `recurse`s into subdirectories to list files. By default, not
-  `all` files are listed, with hidden files and directories excluded.
+  starts from `path` and can `recurse` into subdirectories to list
+  files. By default, not `all` files are listed, with hidden files and
+  directories excluded. It can also `use_git` to restrict file
+  discovery.
 
 - **[`filter_files()`](https://smartiing.github.io/seekr/reference/filter_files.md)**
   keeps files matching `extension` and `path_pattern` and not exceeding
@@ -98,8 +99,6 @@ seekr(
   immediately during the search and stored in the result. Either:
 
   - `NULL` (default): no replacement.
-    [`replace_files()`](https://smartiing.github.io/seekr/reference/replace_files.md)
-    cannot be called without setting replacements first.
 
   - A plain string, used literally as replacement text.
 
@@ -159,8 +158,8 @@ seekr(
   - `NULL` (default): no filtering by extension; all extensions are
     kept.
 
-  - A character vector of extensions to keep, with or without a leading
-    dot (e.g. `c("R", ".Rmd", "qmd")`).
+  - A character vector of extensions to keep (e.g.
+    `c("R", ".Rmd", "qmd")`).
 
   Extensions are normalized before matching: leading dots are stripped,
   matching is case-insensitive, and duplicates are ignored. Only the
@@ -338,7 +337,7 @@ identical(y, z)
 x <- seek("TODO", path = example_dir)
 print(x)
 #> <seekr::match[2]> 2 sources
-#> Common Path: /tmp/Rtmpppsxnx/seekr-example1c8e6fcb654e
+#> Common Path: /tmp/RtmpkmrUkp/seekr-example195138d81908
 #> 
 #> R/code.R [1]
 #> [1] -> 2 |   # TODO: rename foo
@@ -350,7 +349,7 @@ print(x)
 # Search only in R files
 seek("TODO", path = example_dir, extension = "R")
 #> <seekr::match[2]> 2 sources
-#> Common Path: /tmp/Rtmpppsxnx/seekr-example1c8e6fcb654e
+#> Common Path: /tmp/RtmpkmrUkp/seekr-example195138d81908
 #> 
 #> R/code.R [1]
 #> [1] -> 2 |   # TODO: rename foo
@@ -362,14 +361,14 @@ seek("TODO", path = example_dir, extension = "R")
 # Search only in a specific subfolder
 seek("TODO", path = example_dir, path_pattern = "/R/")
 #> <seekr::match[1]> 1 source
-#> /tmp/Rtmpppsxnx/seekr-example1c8e6fcb654e/R/code.R [1]
+#> /tmp/RtmpkmrUkp/seekr-example195138d81908/R/code.R [1]
 #> [1] -> 2 |   # TODO: rename foo
 #> 
 
 # seekr() is a shortcut for searching R, R Markdown, and Quarto files
 seekr("old_fn", path = example_dir)
 #> <seekr::match[1]> 1 source
-#> /tmp/Rtmpppsxnx/seekr-example1c8e6fcb654e/R/code.R [1]
+#> /tmp/RtmpkmrUkp/seekr-example195138d81908/R/code.R [1]
 #> [1] -> 1 | old_fn <- function(x) {
 #> 
 
@@ -377,7 +376,7 @@ seekr("old_fn", path = example_dir)
 x <- seek("old_fn", "new_fn", path = example_dir)
 x
 #> <seekr::match[1]> 1 source
-#> /tmp/Rtmpppsxnx/seekr-example1c8e6fcb654e/R/code.R [1]
+#> /tmp/RtmpkmrUkp/seekr-example195138d81908/R/code.R [1]
 #> [1] -- 1 | old_fn <- function(x) {
 #>     ++ 1 | new_fn <- function(x) {
 #> 
@@ -390,7 +389,7 @@ x <- seek(
 )
 x
 #> <seekr::match[6]> 3 sources
-#> Common Path: /tmp/Rtmpppsxnx/seekr-example1c8e6fcb654e
+#> Common Path: /tmp/RtmpkmrUkp/seekr-example195138d81908
 #> 
 #> R/code.R [2]
 #> [1] -- 2 |   # TODO: rename foo
@@ -416,7 +415,7 @@ x <- seekr("foo|bar", path = example_dir)
 field(x, "replacement") <- ifelse(field(x, "match") == "foo", "bar", "foo")
 x
 #> <seekr::match[4]> 2 sources
-#> Common Path: /tmp/Rtmpppsxnx/seekr-example1c8e6fcb654e
+#> Common Path: /tmp/RtmpkmrUkp/seekr-example195138d81908
 #> 
 #> R/code.R [2]
 #> [1] -- 2 |   # TODO: rename foo
@@ -450,9 +449,9 @@ exclusions(x)
 #> # A tibble: 3 × 7
 #>   path                excluded exclude_by_extension is_git_dir is_dependency_dir
 #>   <chr>               <lgl>    <lgl>                <lgl>      <lgl>            
-#> 1 /tmp/Rtmpppsxnx/se… FALSE    FALSE                FALSE      FALSE            
-#> 2 /tmp/Rtmpppsxnx/se… TRUE     TRUE                 NA         NA               
-#> 3 /tmp/Rtmpppsxnx/se… FALSE    FALSE                FALSE      FALSE            
+#> 1 /tmp/RtmpkmrUkp/se… FALSE    FALSE                FALSE      FALSE            
+#> 2 /tmp/RtmpkmrUkp/se… TRUE     TRUE                 NA         NA               
+#> 3 /tmp/RtmpkmrUkp/se… FALSE    FALSE                FALSE      FALSE            
 #> # ℹ 2 more variables: is_minified_file <lgl>, is_not_text_mime <lgl>
 
 # empty_stage() explains where the pipeline became empty

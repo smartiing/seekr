@@ -49,8 +49,6 @@ compute_replacement(
   immediately during the search and stored in the result. Either:
 
   - `NULL` (default): no replacement.
-    [`replace_files()`](https://smartiing.github.io/seekr/reference/replace_files.md)
-    cannot be called without setting replacements first.
 
   - A plain string, used literally as replacement text.
 

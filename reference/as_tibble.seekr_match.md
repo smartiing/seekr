@@ -84,7 +84,7 @@ vector are not preserved through the conversion.
   access or modify a single field in place.
 
 - [`replace_files()`](https://smartiing.github.io/seekr/reference/replace_files.md)
-  to apply staged replacements after converting back.
+  to apply planned replacements after converting back.
 
 ## Examples
 

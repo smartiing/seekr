@@ -64,8 +64,8 @@ new_seekr_match(
 
 - replacement:
 
-  A character vector. The staged replacement for each match. `NA`
-  indicates no replacement is staged.
+  A character vector. The planned replacement for each match. `NA`
+  indicates no replacement is planned.
 
 - before:
 
@@ -172,7 +172,7 @@ These attributes are dropped when combining `seekr_match` vectors.
   to subset matches before replacing.
 
 - [`replace_files()`](https://smartiing.github.io/seekr/reference/replace_files.md)
-  to apply staged replacements.
+  to apply planned replacements.
 
 - [`empty_stage()`](https://smartiing.github.io/seekr/reference/empty_stage.md)
   and

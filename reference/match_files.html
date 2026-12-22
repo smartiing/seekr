@@ -89,8 +89,7 @@ expressions). Either:</p><ul><li><p>A string, automatically wrapped as <code><a 
 
 <dt id="arg-replacement">replacement<a class="anchor" aria-label="anchor" href="#arg-replacement"></a></dt>
 <dd><p>Replacement to associate with each match. Replacements are
-computed immediately during the search and stored in the result. Either:</p><ul><li><p><code>NULL</code> (default): no replacement. <code><a href="replace_files.html">replace_files()</a></code> cannot be called
-without setting replacements first.</p></li>
+computed immediately during the search and stored in the result. Either:</p><ul><li><p><code>NULL</code> (default): no replacement.</p></li>
 <li><p>A plain string, used literally as replacement text.</p></li>
 <li><p>A string with backreferences of the form <code>\1</code>, <code>\2</code>, etc., replaced
 with the corresponding capture group from <code>pattern</code>.</p></li>
@@ -146,15 +145,15 @@ Other read or decoding errors abort.</p>
     </div>
     <div class="section level2">
     <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>
-    <p>For advanced use cases where you want to search for a pattern in-memory text,
-see <code><a href="match_text.html">match_text()</a></code>.</p>
+    <p>For advanced use cases where you want to search for a pattern in text already
+held in memory, see <code><a href="match_text.html">match_text()</a></code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index">
 <ul><li><p><code><a href="match_text.html">match_text()</a></code> to search for a pattern in in-memory text.</p></li>
 <li><p><code><a href="filter_files.html">filter_files()</a></code> to filter files before matching.</p></li>
-<li><p><code><a href="replace_files.html">replace_files()</a></code> to apply staged replacements.</p></li>
+<li><p><code><a href="replace_files.html">replace_files()</a></code> to apply planned replacements.</p></li>
 </ul></div>
     </div>
 
@@ -177,9 +176,13 @@ see <code><a href="match_text.html">match_text()</a></code>.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] -&gt; 1 <span style="color: #767676;">|</span> # <span style="color: #00BBBB;">TODO</span>: optimize this function</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Stage a replacement</span></span></span>
-<span class="r-in"><span><span class="fu">match_files</span><span class="op">(</span><span class="va">files</span>, <span class="st">"old_fn"</span>, replacement <span class="op">=</span> <span class="st">"new_fn"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;seekr::match[0]&gt;<span style="color: #767676;"> 0 sources</span></span>
+<span class="r-in"><span><span class="co"># Prepare some replacements</span></span></span>
+<span class="r-in"><span><span class="fu">match_files</span><span class="op">(</span><span class="va">files</span>, <span class="st">"TODO"</span>, <span class="st">"DONE"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;seekr::match[1]&gt;<span style="color: #767676;"> 1 source</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB;">/home/runner/work/_temp/Library/seekr/extdata/script2.R</span> <span style="color: #767676;">[1]</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -- 1 <span style="color: #767676;">|</span> # <span style="color: #BB0000;">TODO</span>: optimize this function</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     ++ 1 <span style="color: #767676;">|</span> # <span style="color: #00BB00;">DONE</span>: optimize this function</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

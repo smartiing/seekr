@@ -39,13 +39,24 @@ by `start`, then `end`, then `match`, then `replacement`.
 ``` r
 ext_path <- system.file("extdata", package = "seekr")
 x <- seekr("TODO", path = ext_path)
-y <- seekr("FIXME", path = ext_path)
+y <- seekr("function", path = ext_path)
 
 # Combine and reorder within files without changing file order
 z <- vctrs::vec_c(x, y)
 sort_within_files(z)
-#> <seekr::match[1]> 1 source
-#> /home/runner/work/_temp/Library/seekr/extdata/script2.R [1]
-#> [1] -> 1 | # TODO: optimize this function
+#> <seekr::match[8]> 2 sources
+#> Common Path: /home/runner/work/_temp/Library/seekr/extdata
+#> 
+#> script2.R [5]
+#> [1] ->  1 | # TODO: optimize this function
+#> [2] ->  1 | # TODO: optimize this function
+#> [3] ->  2 | mean_safe <- function(x) {
+#> [4] ->  7 | sd_safe <- function(x) {
+#> [5] -> 12 | print_vector <- function(v) {
+#> 
+#> script1.R [3]
+#> [6] ->  1 | add_one <- function(x) {
+#> [7] ->  5 | capitalize <- function(txt) {
+#> [8] ->  9 | say_hello <- function(name) {
 #> 
 ```
