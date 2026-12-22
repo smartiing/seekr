@@ -337,7 +337,7 @@ identical(y, z)
 x <- seek("TODO", path = example_dir)
 print(x)
 #> <seekr::match[2]> 2 sources
-#> Common Path: /tmp/RtmpkmrUkp/seekr-example195138d81908
+#> Common Path: /tmp/RtmpXSNKtS/seekr-example188a1b7a88e9
 #> 
 #> R/code.R [1]
 #> [1] -> 2 |   # TODO: rename foo
@@ -349,7 +349,7 @@ print(x)
 # Search only in R files
 seek("TODO", path = example_dir, extension = "R")
 #> <seekr::match[2]> 2 sources
-#> Common Path: /tmp/RtmpkmrUkp/seekr-example195138d81908
+#> Common Path: /tmp/RtmpXSNKtS/seekr-example188a1b7a88e9
 #> 
 #> R/code.R [1]
 #> [1] -> 2 |   # TODO: rename foo
@@ -361,14 +361,14 @@ seek("TODO", path = example_dir, extension = "R")
 # Search only in a specific subfolder
 seek("TODO", path = example_dir, path_pattern = "/R/")
 #> <seekr::match[1]> 1 source
-#> /tmp/RtmpkmrUkp/seekr-example195138d81908/R/code.R [1]
+#> /tmp/RtmpXSNKtS/seekr-example188a1b7a88e9/R/code.R [1]
 #> [1] -> 2 |   # TODO: rename foo
 #> 
 
 # seekr() is a shortcut for searching R, R Markdown, and Quarto files
 seekr("old_fn", path = example_dir)
 #> <seekr::match[1]> 1 source
-#> /tmp/RtmpkmrUkp/seekr-example195138d81908/R/code.R [1]
+#> /tmp/RtmpXSNKtS/seekr-example188a1b7a88e9/R/code.R [1]
 #> [1] -> 1 | old_fn <- function(x) {
 #> 
 
@@ -376,7 +376,7 @@ seekr("old_fn", path = example_dir)
 x <- seek("old_fn", "new_fn", path = example_dir)
 x
 #> <seekr::match[1]> 1 source
-#> /tmp/RtmpkmrUkp/seekr-example195138d81908/R/code.R [1]
+#> /tmp/RtmpXSNKtS/seekr-example188a1b7a88e9/R/code.R [1]
 #> [1] -- 1 | old_fn <- function(x) {
 #>     ++ 1 | new_fn <- function(x) {
 #> 
@@ -389,7 +389,7 @@ x <- seek(
 )
 x
 #> <seekr::match[6]> 3 sources
-#> Common Path: /tmp/RtmpkmrUkp/seekr-example195138d81908
+#> Common Path: /tmp/RtmpXSNKtS/seekr-example188a1b7a88e9
 #> 
 #> R/code.R [2]
 #> [1] -- 2 |   # TODO: rename foo
@@ -415,7 +415,7 @@ x <- seekr("foo|bar", path = example_dir)
 field(x, "replacement") <- ifelse(field(x, "match") == "foo", "bar", "foo")
 x
 #> <seekr::match[4]> 2 sources
-#> Common Path: /tmp/RtmpkmrUkp/seekr-example195138d81908
+#> Common Path: /tmp/RtmpXSNKtS/seekr-example188a1b7a88e9
 #> 
 #> R/code.R [2]
 #> [1] -- 2 |   # TODO: rename foo
@@ -449,9 +449,9 @@ exclusions(x)
 #> # A tibble: 3 × 7
 #>   path                excluded exclude_by_extension is_git_dir is_dependency_dir
 #>   <chr>               <lgl>    <lgl>                <lgl>      <lgl>            
-#> 1 /tmp/RtmpkmrUkp/se… FALSE    FALSE                FALSE      FALSE            
-#> 2 /tmp/RtmpkmrUkp/se… TRUE     TRUE                 NA         NA               
-#> 3 /tmp/RtmpkmrUkp/se… FALSE    FALSE                FALSE      FALSE            
+#> 1 /tmp/RtmpXSNKtS/se… FALSE    FALSE                FALSE      FALSE            
+#> 2 /tmp/RtmpXSNKtS/se… TRUE     TRUE                 NA         NA               
+#> 3 /tmp/RtmpXSNKtS/se… FALSE    FALSE                FALSE      FALSE            
 #> # ℹ 2 more variables: is_minified_file <lgl>, is_not_text_mime <lgl>
 
 # empty_stage() explains where the pipeline became empty
